@@ -81,6 +81,13 @@ back, run the `stop-check` skill (if installed): it is this rule applied at the 
 | Badges | `vehicle_badges` (speedo): DiffuseSampler **and** SpecSampler both `<car>_badges` (RGBA atlas, alpha cuts the shapes), BumpSampler `<car>_badges_n`; bumpiness 2, specMapIntMask 1, reflectivePower 0.4, specularFalloffMult 200, specularFresnel 0.75. HIGH and MEDIUM only (gone at LOW). Painted-on graphics (stripes, roof dirt) use `vehicle_decal` instead, in every LOD (reflectivePower 0.1). |
 | Liveries | `<car>_sign_1..N` textures in the car's own .ytd; the game swaps sign_N into DiffuseSampler2 of the paint shader (e.g. `vehicle_paint6_enveff`) on faces UV'd for it (UV1). Name them in the kit's `<liveryNames>` (text labels, `AddTextEntry` them). A transparent sign_1 makes a clean "no livery" first entry. |
 
+**Lamp glow size** (`lightSettings` in carvariations picks a vanilla carcols `<Lights>` id; 208 of them, no need for your own).
+Id 1 has a 1.2 near tail glow: two big blobs on anything smaller than a car. Near size 0: 0 (`default`, far 8), 122 (far 4),
+212 (`xtreme`, far 3.8 at intensity 0), 138 (`italigto`, no tail glow at all but a 6x stronger cast light).
+
+**A riderless motorbike-type vehicle leans 15 degrees** (kickstand), even when its position is frozen: set its rotation after
+placing it. Attached to another entity it stands straight.
+
 ## Custom engine sound (granular), read from vanilla with CodeWalker
 
 **Chain:** vehicles.meta `audioNameHash` → dat151 `CarAudioSettings` of that name, which links to two things.
@@ -157,6 +164,9 @@ have the rights to (CC0 or your own).
   `vehicle_lightsemissive` with vertex alpha 14-17 (= extra lights 1-4), and the mod yft carries its own
   `extralight_N` bones (children of its root, tags 51309-51312, which Sollumz derives from the name) at the lamps,
   rotated to aim. No meta flags. GTA decides when extra lights come on.
+- **Head and tail lamps work on any bone, and on a mod part** (tested in game on an add-on bike): faces on
+  `vehicle_lightsemissive` with alpha 1-4 light up when they sit on a `misc_*` bone, and in a mod yft that replaces the tail.
+  The glow and the light cast still come from the car's own `headlight_*` / `taillight_*` bones, wherever the mod puts its lens.
 - **Flashing beacons** are never on a mod part in vanilla (no mod yft carries siren bones). They are sirens on the
   base car: bones `siren1..` (tags 24999+, the spinning part: reflector / bulb) and `siren_glass1..` (63112+, the
   dome), identity rotation, flags RotX/Y/Z, under chassis (towtruck, airtug) or, for an optional lightbar, under an
@@ -300,6 +310,12 @@ The gen8 → gen9 route is Sollumz XML → binary → Alchemist, or Sollumz 2.8+
 
 Shared with every GTA asset: `blender` skill, `references/gta5-sollumz.md` (texture names from `image.filepath`, the
 V flip, `create_shader`, bone flags and vertex groups, fake users, gen9).
+
+Setting LOD meshes from a script: vertex weights live on the mesh, so add the bone's vertex group once per LOD mesh (make each
+one `o.data` in turn), and leave `o.data` on the HIGH mesh at the end: Sollumz exports the active level from `o.data`.
+
+Light colours bleach in GTA's midday sun: a wood at sRGB 0.83 looked pale yellow in game and right in Blender. Judge the
+albedo in game.
 
 ## Building a vehicle from code
 
