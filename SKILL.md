@@ -81,9 +81,11 @@ back, run the `stop-check` skill (if installed): it is this rule applied at the 
 | Badges | `vehicle_badges` (speedo): DiffuseSampler **and** SpecSampler both `<car>_badges` (RGBA atlas, alpha cuts the shapes), BumpSampler `<car>_badges_n`; bumpiness 2, specMapIntMask 1, reflectivePower 0.4, specularFalloffMult 200, specularFresnel 0.75. HIGH and MEDIUM only (gone at LOW). Painted-on graphics (stripes, roof dirt) use `vehicle_decal` instead, in every LOD (reflectivePower 0.1). |
 | Liveries | `<car>_sign_1..N` textures in the car's own .ytd; the game swaps sign_N into DiffuseSampler2 of the paint shader (e.g. `vehicle_paint6_enveff`) on faces UV'd for it (UV1). Name them in the kit's `<liveryNames>` (text labels, `AddTextEntry` them). A transparent sign_1 makes a clean "no livery" first entry. |
 
-**Lamp glow size** (`lightSettings` in carvariations picks a vanilla carcols `<Lights>` id; 208 of them, no need for your own).
-Id 1 has a 1.2 near tail glow: two big blobs on anything smaller than a car. Near size 0: 0 (`default`, far 8), 122 (far 4),
-212 (`xtreme`, far 3.8 at intensity 0), 138 (`italigto`, no tail glow at all but a 6x stronger cast light).
+**Lamp glow** (`lightSettings` in carvariations picks a vanilla carcols `<Lights>` id; 208 of them, no need for your own).
+Read `numCoronas` as well as the sizes: 2 or more draws separate dots spread over car-lamp width, which float beside a small
+lamp. Id 1 has a 1.2 near tail glow (two big blobs on anything smaller than a car); 212 (`xtreme`) has 3 dots per tail lamp and
+2 per headlight: both looked wrong on a 20 cm wide board. One glow per lamp: 0 (`default`, near size 0, far 8), 5 (`pedal
+bikes`, tail 0.4), 163 (`jester4`, no tail glow, head 0.6).
 
 **A riderless motorbike-type vehicle leans 15 degrees** (kickstand), even when its position is frozen: set its rotation after
 placing it. Attached to another entity it stands straight.
