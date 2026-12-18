@@ -165,6 +165,10 @@ have the rights to (CC0 or your own).
   gives lights with no siren sound (towtruck). The horn key switches them. Airtug lamps: `vehicle_lightsemissive`,
   alpha 0. Vanilla police "light" mods are VMT_CHASSIS4 visuals with extralights; VMT_LIGHTBAR is unused in vanilla.
   Don't draw beacons from a script: users expect vehicle resources with no gameplay code.
+- **Bicycles have no mod kit, motorbikes do** (read in game, Enhanced): `GetNumModKits` is 0 on bmx, cruiser, scorcher,
+  fixter and tribike, 1 on faggio and zombiea (17 slots). Custom RGB paint reads back on all of them. A small rideable
+  with swappable parts should be a motorbike type; with collision off it also attaches to an entity or a ped's hand,
+  mods and paint included.
 - **One mod per slot**: to let parts go on together, give them separate slots (rename them with slotNames). A slot
   holding two kinds of part can also offer "both": a copy of one part's model whose linkedModels bring the other's
   models. A model used as a link must be listed in linkMods (model + bone), even if it is a visible mod as well.
