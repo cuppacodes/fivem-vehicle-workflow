@@ -90,6 +90,9 @@ bikes`, tail 0.4), 163 (`jester4`, no tail glow, head 0.6).
 **A riderless motorbike-type vehicle leans 15 degrees** (kickstand), even when its position is frozen: set its rotation after
 placing it. Attached to another entity it stands straight.
 
+**A ped attached to a moving prop or vehicle shuffles its feet** (up to 30 cm, about once a second) even with a clip playing: it
+keeps trying to turn to its old heading. Call `SetPedDesiredHeading(ped, GetEntityHeading(ped))` every frame while attached.
+
 ## Custom engine sound (granular), read from vanilla with CodeWalker
 
 **Chain:** vehicles.meta `audioNameHash` → dat151 `CarAudioSettings` of that name, which links to two things.
