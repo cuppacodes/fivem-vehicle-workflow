@@ -303,6 +303,8 @@ The gen8 → gen9 route is Sollumz XML → binary → Alchemist, or Sollumz 2.8+
 | Surface white, untextured or black | Texture named in the yft but missing from the `txdName` ytd (`kitdump file` on the gen8 copy lists the names). Or the name came from the Blender image name, not `image.filepath`. |
 | Panels see-through from some angles | Single-sided faces seen from behind: the game culls back faces and Blender previews don't. Run the see-through audit. |
 | Flickering stripes (z-fighting) | Two parts' faces coplanar within ~0.05 mm. |
+| Paint looks dirty or blotchy after a wash, glass looks dented; fine in Blender | Sollumz triangulated quads at export and re-read the custom normals against the new triangles (`blender` skill, `references/gta5-sollumz.md`). Triangulate first keeping normals. |
+| Dark triangle or shading step at the end of a crease | A sharp edge that stops part-way along the fold: continue it while the fold stays above ~8 deg (`references/build-audits.md`, Editing a finished body mesh). |
 | Mod shop shows nothing or the wrong parts | Kit name mismatch between carcols and carvariations, a duplicate kit id, or no `modkit` on the model. |
 | Mod part floats or faces backwards | Geometry not in the attach bone's local space, or the bone is rotated (Bone rotation above). |
 | Stock part still shows under a mod | The stock part is not on its own bone listed in `turnOffBones`. |
