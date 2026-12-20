@@ -81,6 +81,7 @@ back, run the `stop-check` skill (if installed): it is this rule applied at the 
 | Badges | `vehicle_badges` (speedo): DiffuseSampler **and** SpecSampler both `<car>_badges` (RGBA atlas, alpha cuts the shapes), BumpSampler `<car>_badges_n`; bumpiness 2, specMapIntMask 1, reflectivePower 0.4, specularFalloffMult 200, specularFresnel 0.75. HIGH and MEDIUM only (gone at LOW). Painted-on graphics (stripes, roof dirt) use `vehicle_decal` instead, in every LOD (reflectivePower 0.1). |
 | Liveries | `<car>_sign_1..N` textures in the car's own .ytd; the game swaps sign_N into DiffuseSampler2 of the paint shader (e.g. `vehicle_paint6_enveff`) on faces UV'd for it (UV1). Name them in the kit's `<liveryNames>` (text labels, `AddTextEntry` them). A transparent sign_1 makes a clean "no livery" first entry. |
 | Livery UVs | Check UV1 on the end faces and recesses, not only the flat sides: a transparent sign_1 hides a broken map until the first real print. For a body with rounded ends, take U from the distance along the outline (not from Y alone) so a print wraps round the nose. GTA gives a new vehicle a random livery: always call `SetVehicleLivery(veh, 0)` for a clean one. |
+| Dirt on a custom body | The dirt picture is read at **TexCoord0 by `vehicle_paint3`, paint2/4/6 and `vehicle_decal2`**, at TexCoord1 by `vehicle_mesh`, paint1 and `vehicle_tire` (Sollumz `szio/gta5/Shaders.xml`; a dirt layout in the wrong one smears into streaks in game). The game ignores `dirtColor` in the file and paints its own grey (.23 .22 .20, measured in game). Brown mud therefore needs its own see-through layer over the body. |
 | Print on a tinted surface | A texture on a primary-tinted `vehicle_mesh` turns the paint colour. Put the print on its own layer instead: a mod part with the same faces lifted 0.8 / 1.5 / 3 mm per LOD on `vehicle_decal` (material copied from a vanilla one). `vehicle_decal` has no dirt input, so the print stays clean on a dirty vehicle. Built offline, not yet seen in game. |
 | Saving a gen9 yft with szio | `_save_shader_group_g9` fails with "float cannot be interpreted as an integer" on `matDiffuseSpecularRampEnabled` and `bDebugDisplayDamageMap/Scale`: drop those three from the shader's parameters first, the reloaded file has the same values. |
 
@@ -287,6 +288,7 @@ Models and textures go in `stream/` (gen8) and, for GTA V Enhanced, gen9 copies 
 | > 127 geometries in one drawable model | Enhanced client crash (found in builds; no public doc). Assert it per model in the build. |
 | ~128 materials (shaders) per drawable | Crash reports at 128 (community; unconfirmed). Fold tiny parts onto existing materials. |
 | 16 MiB physical or virtual memory per file (yft and ytd alike) | FiveM "oversized asset" warning and streaming hitches. Split `_hi.yft`, drop embedded textures, shrink the ytd. |
+| Many pictures in one `.ytd` | The 16 MiB is counted **unpacked**, not on disk. For props, split it: each archetype's `<textureDictionary>` in the `.ytyp` names its own `.ytd`. |
 | gen8 file in `stream_enhanced/` (or gen9 in `stream/`) | Not loaded, or a crash. Convert, then check the file versions. |
 
 The gen8 → gen9 route is Sollumz XML → binary → Alchemist, or Sollumz 2.8+ native binary export (see `blender` skill,
@@ -370,6 +372,7 @@ fittings, cargo) go in a parts library repo pulled in as a submodule (`fivem-pro
 - **Budgets** that fit under 16 MiB for a detailed van: `_hi` ≤ ~200k tris, HIGH ≤ ~95k, MEDIUM ≤ ~25k, LOW ≤ ~8k,
   VERYLOW ≤ ~2k (~60 B per GPU vertex in vehicle layouts). Judge LODs at vanilla's switch distances (15 / 40 / 70 /
   140 m).
+- Picking faces by bone in a skinned mesh: use the slot with the **highest weight** (`BlendWeights.argmax`), not slot 0; slot 0 can hold a bone of weight 0.
 - **Reuse Rockstar parts:** the vanilla tyre, steering wheels, knobs and plate parts (Generic mod parts above).
 - `vehicles.meta` `bumpersNeedToCollideWithMap` true = bumpers detach only on hitting the map (vanilla vans: false).
 
