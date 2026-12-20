@@ -47,3 +47,43 @@ need.
   floor and the rim strip.
 - Near pillars and corners the skin is not a pure extrusion: give each first-ring point a correction (real skin minus
   extruded section), interpolated where the old geometry can't be read.
+
+## Editing a finished body mesh (custom normals, several UV maps)
+
+Edits to a body that is already shaded, UV'd and seamed for liveries go wrong in quiet ways. What held up:
+
+- **Idempotent scripts:** keep a backup mesh `<mesh>__<tag>_bak` (fake user) and restore it at the start of each run
+  (a bmesh copy when the topology changed, not just coordinates). Restore every part an earlier run touched before
+  building any lookup (KD tree, station rows), or the detection shifts between runs. Save the result as a new .blend.
+- **Custom normals:** a bmesh round trip garbles them. Copy every corner normal into a temporary corner attribute
+  before the edit, read it back after, then `normals_split_custom_set`; rebuild moved or new vertices from
+  angle-weighted face normals. Measure the max angle error against the old normals (0 deg is reachable).
+- **Stale references:** `subdivide_edges` and splits reallocate verts; collect stored BMVert sets again afterwards.
+- **UVs on moved vertices:** shift by each face's least-squares UV gradient, so planar maps stay continuous.
+- **Livery seams:** edges where the livery UV map changes zone can't be dissolved (UV assertion, and the livery would
+  smear). Keep those vertices and insert new points around them.
+- **Hard edges:** a sharp edge that stops part-way along a crease leaves a dark triangle at its end. Continue each
+  loose sharp-edge end along the best-aligned edge (dot > 0.8) while the fold stays above ~8 deg. Clear sharp flags
+  where an edit makes a fold small.
+- **Rounding a corner:** add mid columns on a cubic Hermite between existing rows; the bulge is Hermite minus the chord,
+  with the tangent terms `(t^3 - 2t^2 + t)` and `(t^3 - t^2)` (a wrong coefficient gives a ridge several mm high).
+  Fade the weights at both ends; where new columns fade in, keep the old normals' along-the-car component or a faint
+  line shows.
+- **Smoothing a crease:** plain Laplacian slides rows along the surface and folds them; interpolate in a fixed plane
+  (constant y) instead, with few iterations (too many flatten crowns by cm). A lip level with a flat roof that then
+  curves into sloped glass shows as a sky-coloured line in renders: run one Hermite from the roof row instead.
+- **Doors read as one panel:** skin and top cap continuous and flush with the body; no strip along the door top.
+- **Find the cause before fixing:** ray a render pixel to the mesh/face it hits, then slice the mesh at that x or y.
+  An apparent defect on one part is often a 1-2 mm reversed facet on the neighbouring panel.
+
+## Audit false positives (check before reporting a defect)
+
+- Double-sided seals (two coincident faces wound opposite): a ray hits either copy, so treat a back hit as opaque when
+  an opposite twin exists, or seals count as holes.
+- Only `wheel_lf` is modelled; GTA instances it at every wheel bone (right side turned 180 deg about Z). Instance it in
+  previews and audits, or arches read as holes.
+- Badge and decal faces need their alpha in previews, or a decal reads as a step in the trim.
+- Z-fight scans must test against `me.loop_triangles` (what the exporter ships), not their own split of non-planar
+  quads, and from the small part (a lip) rather than the big face behind it.
+- Seal walls added to close a gap leak if they stop 0.2-0.8 mm short: weld the wall top to the cap row, or tuck it
+  0.4 mm under, and run side walls past the panel end.
