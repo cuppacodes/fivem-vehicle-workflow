@@ -398,6 +398,10 @@ Rockstar's data).
 
 ## Vanilla parts library (kitbashing)
 
+Joining parts of different cars into one body: read [references/kitbash-joins.md](references/kitbash-joins.md) first
+(one whole body, new nose and tail along Rockstar's shut lines; never a join at the doors).
+A car that must not look like the stock one: read [references/own-panels.md](references/own-panels.md).
+
 Every vanilla vehicle split into per-bone parts, built locally by `github.com/cuppacodes/gta-vanilla-parts` (tools
 only: no Rockstar data, and no catalog derived from it, may ever go in a public repo). Reuse its tools before dumping
 a car by hand; its README has the build steps.
