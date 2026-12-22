@@ -1,7 +1,9 @@
 # Joining parts of different vanilla cars
 
 Learned on a muscle coupe whose first version, several donors joined at the doors and roof, never lined up. The version
-below follows the host car's own lines to about 1 mm. Checked offline only, not yet in game.
+below follows the host car's own lines to about 1 mm. Two cars built this way have been in the game: one took all
+its kit parts, the other drove, steered to full lock and opened all six doors. The joins themselves were judged in
+renders. A donor face still reads as the donor car; if that matters, use [own-panels.md](own-panels.md).
 
 ## Choose
 - **One complete body stays whole**: wings, doors, sills, arches, quarters, roof, glass, cabin. Only the nose and tail
@@ -17,6 +19,17 @@ below follows the host car's own lines to about 1 mm. Checked offline only, not 
 - Wheel arch: keep a 5 cm strip of the host's own bumper round it and model a patch from there into the donor part.
 - Smoothing the edge curve rounds sharp corners (5 mm at a bonnet corner): print y and z of both edges along the seam
   next to the vanilla car, and pull the corner back.
+- **The same error at every height is a shift, not a shape.** A wing that misses the door by 63 to 80 mm all the way up: move
+  the whole front end by that amount, front axle, hub, suspension and steering bones and hulls with it (each child once,
+  not twice), and let the bonnet take up the difference over its length. Stretching the wing ripples it.
+- **Wing to door:** keep the last 7 cm or so of the host's own wing, with its edge, return and pillar corner, unmoved. Ease the
+  donor wing onto the front of that strip over about 12 cm, in height too. That join fits by definition; same trick for a
+  bumper corner under a lamp.
+- After the cut, delete every donor vertex behind it, in all materials (paint, black trim, shuts, flanges). A dark wedge
+  that stays after the seam measures closed is a donor leftover standing in front, not a gap.
+- **Don't put a seam across the middle of bonnet and wings.** Easing donor vertices over 15 and 35 cm left steps of 3 to 5 mm
+  and 19 degree kinks, and a lofted patch between the two sections folded at the bonnet shoulders and pulled up the
+  arches. If the donor doesn't meet the host at a shut line, take another donor or make the whole panel new.
 
 ## What broke, and the cause
 | Seen | Cause |

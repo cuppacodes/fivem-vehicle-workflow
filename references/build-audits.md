@@ -47,3 +47,39 @@ need.
   floor and the rim strip.
 - Near pillars and corners the skin is not a pure extrusion: give each first-ring point a correction (real skin minus
   extruded section), interpolated where the old geometry can't be read.
+
+## Reading a hit
+
+- Picking faces by bone in a skinned mesh: use the slot with the **highest weight** (`BlendWeights.argmax`), not slot 0; slot
+  0 can hold a bone of weight 0.
+- A ray that lands on a black inner return counts a gap as closed. Measure gaps on painted faces only, and look from 45
+  degrees in front as well as from the side.
+- Match seam points by panel edge, not by crease: creases of two cars sat 15 cm apart and gave nonsense steps.
+- Before you fix a gap, render the stock car from the same spot. Some gaps, and light through the wheel well, are Rockstar's.
+- Compare all four doors with the stock car's triangles after a graft: seam tools reach into them without an error.
+
+## The test in the game
+
+Fresh join: a client doesn't load new models into a running session. Put the stock car the body came from beside yours.
+
+1. Noon: walk round it; name, ground height, holes, flicker while the camera moves slowly. Black and white paint show joins.
+2. Every door, bonnet and boot: read the angle ratio after 0.8 and 2.5 s and look that glass, handle and trim follow.
+3. Sit in it, look back and to both sides; driver's window down and up.
+4. Drive with real key input: engine state, full lock both ways, a bump. The nose and lamps must not turn with the wheels.
+5. Night: low and high beam, brake, reverse, then indicators (Symptoms in the main skill). They can't be judged at noon.
+6. 15, 40, 80, 140 and 200 m, one picture each.
+7. One mod per slot; break each pane; one hard hit at the front and one at the side, then the lamps again.
+
+## Repo README with previews
+
+Every vehicle repo has one. The README sells the car before it explains the build.
+Top to bottom: a hero render (front three-quarter, whole car in frame), a grid of rear, side, engine bay (bonnet
+open) and cab interior; the mod looks (one fully modded build, front and rear, plus labelled sheets of a slot's
+variants and of the liveries, made with a contact sheet script); what you get (LOD tris, lamps,
+gauges, kit size); a slot → options table generated from the build's mod list; install from the latest release;
+build from source; credits; licence. Render the images with a script in the repo, never by hand (`tools/shots.py`
+in the vehicle's repo: named cameras plus preview env per shot, 1280x720 JPEG q85 into `docs/img`, 60-250 KB
+each). Re-run it and look at the pictures whenever the look changes and before every release; they go in with
+the commit the user asks for. Make the release step
+refuse when the images are older than the build. In previews paint render-target gauges dark (the game draws them),
+look from the side whose wheels are modelled, and keep anything personal or unreleased out of shot.
