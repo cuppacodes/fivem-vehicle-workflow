@@ -1,7 +1,12 @@
+"""Tally lamp light IDs (vertex colour alpha on vehicle_lightsemissive), all LODs together.
+usage: python light_ids.py <folder with *.yft.xml>"""
 import re, sys, glob, os
 from collections import Counter
 sizes = {"Position": 3, "BlendWeights": 4, "BlendIndices": 4, "Normal": 3, "Colour0": 4, "Colour1": 4, "TexCoord0": 2, "TexCoord1": 2, "TexCoord2": 2, "TexCoord3": 2, "Tangent": 4}
-for fn in sorted(glob.glob(sys.argv[1] + "/*.yft.xml")):
+files = sorted(glob.glob(sys.argv[1] + "/*.yft.xml")) if len(sys.argv) == 2 else []
+if not files:
+    sys.exit(__doc__)
+for fn in files:
     t = open(fn, encoding="utf8").read()
     shaders = re.findall(r"<Item>\s*<Name>([\w]+)</Name>\s*<FileName>", t)
     ids = Counter()
