@@ -5,7 +5,6 @@
 // GTA path from env GTA5_DIR (only meta/yft read the game).
 using CodeWalker.GameFiles;
 using System.Text;
-var gta = Environment.GetEnvironmentVariable("GTA5_DIR") ?? throw new Exception("set GTA5_DIR to the GTA V install folder");
 var outd = args[0]; Directory.CreateDirectory(outd);
 var mode = args[1]; var names = args.Skip(2).Select(a => a.ToLower()).ToList();
 if (mode == "rel" || mode == "awc") {  // kitdump <outdir> rel|awc <path>... -> XML of local audio files
@@ -28,6 +27,7 @@ if (mode == "file") {  // kitdump <outdir> file <path.yft>... -> XML of local yf
     }
     return;
 }
+var gta = Environment.GetEnvironmentVariable("GTA5_DIR") ?? throw new Exception("set GTA5_DIR to the GTA V install folder");
 GTA5Keys.LoadFromPath(gta, false, null);
 var m = new RpfManager();
 m.Init(gta, false, s => { }, s => Console.Error.WriteLine(s), false, true);

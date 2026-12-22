@@ -1,9 +1,9 @@
-// Dump vanilla GTA V vehicle models to CodeWalker XML, plus each model's dashboardType / diffuseTint from vehicles.meta.
+// Dump vanilla GTA V vehicle models to CodeWalker XML, plus each model's dashboardType from vehicles.meta.
 // usage: dotnet run -- <outdir> <model> [<model> ...]      (GTA path from env GTA5_DIR)
 using CodeWalker.GameFiles;
 using System.Text.RegularExpressions;
 var gta = Environment.GetEnvironmentVariable("GTA5_DIR") ?? throw new Exception("set GTA5_DIR to the GTA V install folder");
-var outd = args[0];
+var outd = args[0]; Directory.CreateDirectory(outd);
 var names = args.Skip(1).Select(a => a.ToLower()).ToHashSet();
 GTA5Keys.LoadFromPath(gta, false, null);
 var m = new RpfManager();
