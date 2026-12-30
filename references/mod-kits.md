@@ -30,8 +30,8 @@ knob, plate part or bobblehead. Read from the youga3 / speedo4 / blista2 kits an
   base car: bones `siren1..` (tags 24999+, the spinning part: reflector / bulb) and `siren_glass1..` (63112+, the
   dome), identity rotation, flags RotX/Y/Z, under chassis (towtruck, airtug) or, for an optional lightbar, under an
   `extra_N` bone (police cars) so the shop's extra switch takes them away. carvariations `sirenSettings` 9 =
-  `orange_globes` (amber rotators, towtruck / airtug). No emergency flag; CarAudioSettings `<SirenSounds />` empty
-  gives lights with no siren sound (towtruck). The horn key switches them. Airtug lamps: `vehicle_lightsemissive`,
+  `orange_globes` (amber rotators, towtruck / airtug). No emergency flag. For silent beacons see `sound-design`.
+  The horn key switches them. Airtug lamps: `vehicle_lightsemissive`,
   alpha 0. Vanilla police "light" mods are VMT_CHASSIS4 visuals with extralights; VMT_LIGHTBAR is unused in vanilla.
   Don't draw beacons from a script: users expect vehicle resources with no gameplay code.
 - **Bicycles have no mod kit, motorbikes do** (read in game, Enhanced): `GetNumModKits` is 0 on bmx, cruiser, scorcher,

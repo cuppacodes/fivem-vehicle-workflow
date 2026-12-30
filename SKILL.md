@@ -1,6 +1,6 @@
 ---
 name: fivem-vehicle-workflow
-description: Build or fix add-on vehicles for FiveM / GTA V Enhanced the way Rockstar builds theirs - _hi.yft split and LODs, lamp light IDs, glass, live gauges, extras, mod kits, liveries, custom engine sound, resource files and metas, joining parts of vanilla cars or giving a stock car its own body - with CodeWalker tools that dump any vanilla vehicle to check against, limits, a symptom table and vehicle-only build audits. Use when building, fixing, renaming or packaging an add-on car, bike or van (lights or indicators dead, glass, dials, plates, bones, missing mods, nose turns with the wheels, file too big, silent engine), or when unsure how Rockstar does something on their cars.
+description: Build or fix add-on vehicles for FiveM / GTA V Enhanced the way Rockstar builds theirs - _hi.yft split and LODs, lamp light IDs, glass, live gauges, extras, mod kits, liveries, resource files and metas, joining parts of vanilla cars or giving a stock car its own body - with CodeWalker tools that dump any vanilla vehicle to check against, limits, a symptom table and vehicle-only build audits. Use when building, fixing, renaming or packaging an add-on car, bike or van (lights or indicators dead, glass, dials, plates, bones, missing mods, nose turns with the wheels, file too big), or when unsure how Rockstar does something on their cars.
 ---
 
 # FiveM vehicle workflow
@@ -24,7 +24,7 @@ make (a design direction, a branch, anything outward-facing) waits for an answer
 | Badges, livery mapping, dirt, printed surfaces, lamp glow, saving a gen9 yft with szio | [references/materials.md](references/materials.md) |
 | A mod kit or a part for one, lit mod lamps, beacons, hydraulics, lift or wider track, GTA's generic parts | [references/mod-kits.md](references/mod-kits.md) |
 | Manifest, metas, labels, breakable windows, renaming | [references/resource-files.md](references/resource-files.md) |
-| Own engine sound; engine or turbo silent | [references/engine-audio.md](references/engine-audio.md) |
+| Engine, turbo or siren audio | [sound-design vehicle checks](https://github.com/cuppacodes/sound-design/blob/main/references/fivem.md#vehicles) |
 | Building from code: audits, pressings, the test in the game, the repo README | [references/build-audits.md](references/build-audits.md) |
 | Joining parts of different vanilla cars | [references/kitbash-joins.md](references/kitbash-joins.md) |
 | A car that must not look like the stock one; new windows; proportions | [references/own-panels.md](references/own-panels.md) |
@@ -103,8 +103,7 @@ The gen8 → gen9 route is Sollumz XML → binary → Alchemist, or Sollumz 2.8+
 | Wheels missing close up (the game still counts them) | `<car>_hi.yft` has empty wheel children: the body had a VERYHIGH mesh, the wheel didn't. Give the wheel one too (its HIGH mesh will do, e.g. on a bike template) and check the `_hi` file's wheel children for geometry. The base file and an offline drawing of it look fine, so they don't show the fault. |
 | Window never shatters | Export log warned and skipped it: no physics on the bone, no Car Glass collision, Shattermap mode No, or no `VEHICLE VEHGLASS` geometry on that bone at HIGH. |
 | Dash black, or a compressed-texture warning | `script_rt_*` shipped compressed, or the dial geometry is not on the `dials` bone and `vehicle_dash_emissive`. |
-| Engine silent | Missing `<ContainerPaths>` in the dat54, or the `.awc` path or `data_file` lines are wrong. |
-| No turbo sound once the Turbo upgrade is fitted | The engine's `UpgradedTurboWhine` / `UpgradedDumpValve` are `null_sound` (van templates). Fill them in (engine-audio.md). |
+| Engine or upgraded turbo silent | Match `audioNameHash` to the donor, then follow the vehicle checks in `sound-design`. |
 | Car looks small next to GTA traffic at real size | Vanilla compacts are real size by wheelbase (Futo 2.389 m vs AE86 2.400, Dilettante 2.675 vs Prius 2.700, Panto 1.800 vs ForTwo 1.812), but a small real-size van still read small in game (+5% was not enough). Don't guess a factor: dump the vanilla vans with kitdump `yft` and read the `wheel_lf` / `wheel_lr` bone translations (wheelbase = y difference, track = 2 x x). Vans: Minivan 2.97 m / 1.70, Speedo 3.28 / 1.73, Rumpo 3.54 / 1.84, Burrito3 3.82 / 1.96. Scale uniformly at export to land on the nearest class (a compact van: the Minivan's wheelbase), keep plates at 12 x 6 in, and keep vehicles.meta `wheelScale` equal to the tyre radius after the scale. |
 | Car pops or goes blocky too early | LOD switch distances in vehicles.meta `lodDistances`, or a level with no mesh (a model with no mesh at a LOD level is not drawn at that range). |
 | Daylight through the car far away, though you added blocking faces | Their material's texture has alpha 0 (a `blank.dds`), so they are discarded. Use an opaque one. |
